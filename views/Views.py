@@ -66,10 +66,9 @@ class Views :
     def message_erreur_mdp(self):
         print("Mot de passe incorrect !")
         
-    
-    """
-    Fonctionnalité Abonner 
-    """
+    #
+    #FONCTIONNALITER MENU DE GESTION DES ABONNES
+    #
     #Interface de gestion des abonnés
     def interface_gestion_abonner(self):
         menu_gestion_abonner="""
@@ -104,7 +103,7 @@ class Views :
         print(affiche.strip())
         nom = input("Entrer le nom de l'abonner :")
         prenom = input("Entrer le prenom de l'abonner :")   
-        date_naiss = self.saisie_date()
+        date_naiss = self.saisie_date("Veuillez saisir la date de naissance de l'abonner (format yy-mm-dd-)")
         adresse = input("Entrer l'adresse de labonner : ")
         statut = input("Entrer le statut de l'abonner")
         return nom,prenom,date_naiss,adresse,statut
@@ -139,10 +138,10 @@ class Views :
           
     
     #Methode de saisie de date et de verfication
-    def saisie_date(self):
+    def saisie_date(self,texte):
         format_accepter = "%Y-%m-%d"
         while True:
-            date = input("Entrer la date de naissance de l'abonner(format yy-mm-dd) : ")
+            date = input(texte)
             try:
                 date_valide = datetime.strptime(date,format_accepter)
                 return date_valide
@@ -150,7 +149,9 @@ class Views :
                 print("Format de date incorrect ou date inexistante dans le calendrier ")
     
     
-    
+    #
+    #FONCTIONNALITER MENU DE GESTION DES LIVRES 
+    #
     #Menu de Gestion des Livres
     def interface_gestion_livre(self):
         menu_gestion_livre="""
@@ -166,3 +167,65 @@ class Views :
         """
         print(menu_gestion_livre.strip())
         return int(input("Veuillez faire un choix : "))
+    
+    #On ajoute un livre dans la Bd 
+    def interface_enregistrement_livre(self):
+        affiche="========Enregistrement======="
+        print(affiche.strip())
+        titre = input("Veuillez saisir le titre du livre : ")
+        auteur = input("Veuillez saisir l'auteur du livr : ")
+        isbn = input("Veuillez saisir l'isbn du livre : ")
+        annee_pub = self.saisie_date("Veuillez saisir la date de l'année de publication (format yy-mm-dd) : ")
+        nombres_exemp = input("Veuillez saisir le nombre d'exemplaires : ")
+        categorie = input("Veuillez saisir la categorie : ")
+        return titre,auteur,isbn,annee_pub,nombres_exemp,categorie
+    
+    
+    #On modifie un livre dans la Bd 
+    def interface_modification_livre(self):
+        affiche="========Enregistrement======="
+        print(affiche.strip())
+        titre = input("Veuillez saisir le titre du livre : ")
+        auteur = input("Veuillez saisir l'auteur du livr : ")
+        isbn = input("Veuillez saisir l'isbn du livre : ")
+        annee_pub = self.saisie_date("Veuillez saisir la date de l'année de publication (format yy-mm-dd) : ")
+        nombres_exemp = input("Veuillez saisir le nombre d'exemplaires : ")
+        categorie = input("Veuillez saisir la categorie : ")
+        return titre,auteur,isbn,annee_pub,nombres_exemp,categorie
+    
+    
+    #On saisir le titre d'un livre pour la recherche 
+    def interface_saisie_titre_modif(self):
+        return input("Veuillez saisir le titre du livre à modifier : ")
+        
+    
+    ##On saisir le titre d'un livre pour la recherche
+    def interface_saisie_titre_rech(self):
+        return input("Veuillez saisir le titre du livre à rechercher : ")
+    
+    #On saisie la categorie pour rechercher des livres par categorie 
+    def interface_saisie_categorie(self):
+        return input("Veuillez saisir la categorie des livres à rechercher : ")
+    
+    #On recherhcer un livre dans la Bd 
+    def interface_consultation_livre_titre(self,livre):
+        print(f"Titre : {livre[0]} | auteur : {livre[1]} | isbn : {livre[2]} | année de publication : {livre[3]} | nombre d'exemplaires : {livre[4]} | categorie : {livre[5]} ")
+        
+    
+    #On supprime un livre en utilisant son identifiant 
+    def interface_supprimer_livre_titre(self):
+        return input("Veuilllez saisir le titre du livre à supprimer : ")
+    
+    
+    #On affiche tous les livre par categorie 
+    def interface_afficher_livre_par_categorie(self,liste_livre):
+        for livre in liste_livre :
+            print(f"Titre : {livre[0]} | auteur : {livre[1]} | isbn : {livre[2]} | année de publication : {livre[3]} | nombre d'exemplaires : {livre[4]}")
+    
+    
+    #On affiche tous les livre de la bibliothèque
+    def interface_afficher_tous_les_livre(self,liste_livre):
+        for livre in liste_livre :
+            print(f"Titre : {livre[0]} | auteur : {livre[1]} | isbn : {livre[2]} | année de publication : {livre[3]} | nombre d'exemplaires : {livre[4]} | categorie : {livre[5]} ")
+
+        

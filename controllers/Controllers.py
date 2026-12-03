@@ -59,9 +59,9 @@ class Controllers :
             pass
         
     
-    """
-    fonctionnalité de gestion des abonnés 
-    """
+    #
+    #fonctionnalité de gestion des abonnés 
+    #
     #On enregistre un abonné
     def abonner_enregistrement(self):
         self.view ,self.utilisateurRepository = self.instance()[0] ,self.instance()[3] 
@@ -112,7 +112,71 @@ class Controllers :
         liste_abonner = self.utilisateurRepository.utilisateur_find_all()
         self.view.interface_liste_abonner(liste_abonner)
  
+ 
+ 
+ 
+    #
+    # Fonctionnalité de Gestion des livres de la bibliothèque 
+    #
+    #On enregistre un livre 
+    def livre_enregistrement(self):
+        self.views , self.livreRepository = self.instance()[0] , self.instance()[4] 
+        titre,auteur,isbn,annee_pub,nombres_exemp,categorie = self.views.interface_enregistrement_livre()
+        livre = Livre()
+        livre_insert = livre.insert(titre,auteur,isbn,annee_pub,nombres_exemp,categorie)
+        self.livreRepository.livre_insert(livre_insert)
+      
+    #On modifie un livre   
+    def livre_modification(self):
+        self.views , self.livreRepository = self.instance()[0] , self.instance()[4] 
+        self.views.interface_afficher_tous_les_livre(self.livreRepository.livre_find_all())
+        titre = self.views.interface_saisie_titre_modif()
+        if self.livreRepository.livre_verification_titre(titre) == False:
+            titre,auteur,isbn,annee_pub,nombres_exemp,categorie = self.views.interface_modification_livre()
+            livre = Livre()
+            livre_modif = livre.update(titre,auteur,isbn,annee_pub,nombres_exemp,categorie)
+            self.livreRepository.livre_update(livre_modif)
+        else :
+            pass 
+    
+    #On recherche un livre par son titre 
+    def livre_rechercher_titre(self):
+        self.views , self.livreRepository = self.instance()[0] , self.instance()[4] 
+        self.views.interface_afficher_tous_les_livre(self.livreRepository.livre_find_all())
+        titre = self.views.interface_saisie_titre_rech()
+        if self.livreRepository.livre_verification_titre(titre) == False:
+            self.views.interface_consultation_livre_titre(self.livreRepository.livre_find_one(titre))
+        else : 
+            pass 
+    
+    #On supprime un livre de la Bd à partir de son id 
+    def livre_supprimer_titre(self):
+        self.views , self.livreRepository = self.instance()[0] , self.instance()[4] 
+        self.views.interface_afficher_tous_les_livre(self.livreRepository.livre_find_all())
+        titre = self.views.interface_supprimer_livre_titre()
+        if self.livreRepository.livre_verification_titre(titre) == False:
+            self.livreRepository.livre_delete(titre)
+        else :
+            pass 
+    
+    #On affiche tous les livres de la bibliotheque 
+    def livre_afficher_tous(self):
+        self.views , self.livreRepository = self.instance()[0] , self.instance()[4] 
+        if self.livreRepository.livre_verification_empty() == False:
+            self.views.interface_afficher_tous_les_livre(self.livreRepository.livre_find_all())
+        else : 
+            pass 
         
+    #On veut afficher tous les livres par categorie 
+    def livre_afficher_categorie(self):
+        self.views , self.livreRepository = self.instance()[0] , self.instance()[4] 
+        categorie = self.views.interface_saisie_categorie()
+        if self.livreRepository.livre_verification_categorie(categorie) == False :
+            self.views.interface_afficher_livre_par_categorie(self.livreRepository.livre_find_all_categorie(categorie))
+
+
+        
+    
     #Methode de démarrage de l'application
     def run(self):
       #choix = self.authentification()
